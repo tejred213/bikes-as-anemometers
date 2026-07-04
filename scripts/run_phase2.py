@@ -50,8 +50,8 @@ def main() -> None:
     print(f"[uncertainty] MC-Dropout 95% interval covers {within*100:.0f}% of true "
           f"components (target ~95%); mean 1σ = {std.mean():.2f} m/s")
 
-    visualise.plot_field(sim, mean_W, samples, "phase2_field.png")
-    print("\n[plot] wrote phase2_field.png")
+    visualise.plot_field(sim, mean_W, samples, "assets/phase2_field.png")
+    print("\n[plot] wrote assets/phase2_field.png")
     print("NOTE: synthetic PoC — proves the inversion works when signal exists.")
 
 

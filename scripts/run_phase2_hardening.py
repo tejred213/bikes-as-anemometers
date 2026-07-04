@@ -163,7 +163,7 @@ def plot(rows, noise_ms, results, held, sim, mean_W):
     ax.legend(loc="upper right", fontsize=8)
 
     fig.tight_layout()
-    fig.savefig("phase2_hardening.png", dpi=130)
+    fig.savefig("assets/phase2_hardening.png", dpi=130)
     plt.close(fig)
 
 
@@ -173,7 +173,7 @@ def main() -> None:
     print("\n[B] held-out sensors (segments 3-5 of 12, contiguous arc)")
     results, held, sim, mean_W = holdout()
     plot(rows, noise_ms, results, held, sim, mean_W)
-    print("\n[plot] wrote phase2_hardening.png")
+    print("\n[plot] wrote assets/phase2_hardening.png")
     print("NOTE: synthetic PoC hardening — see module docstring.")
 
 

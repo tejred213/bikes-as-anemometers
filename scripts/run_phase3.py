@@ -117,14 +117,14 @@ def main() -> None:
     print(f"  => err across tracks: mean {np.mean(errs):.1f}°, "
           f"range {min(errs):.1f}–{max(errs):.1f}°")
 
-    plot_multitrack(results, "phase3_multitrack.png")
-    print("[plot] wrote phase3_multitrack.png")
+    plot_multitrack(results, "assets/phase3_multitrack.png")
+    print("[plot] wrote assets/phase3_multitrack.png")
 
     # Static field figure for Sepang (the anchor circuit).
     sep = next(r for r in results if r["key"] == "sepang")
     visualise.plot_field(sep["sim"], sep["mean_W"], sep["samples"],
-                         "phase3_sepang_field.png", outline=sep["outline"])
-    print("[plot] wrote phase3_sepang_field.png")
+                         "assets/phase3_sepang_field.png", outline=sep["outline"])
+    print("[plot] wrote assets/phase3_sepang_field.png")
 
     # Continuous-time animations for EVERY track (trained on 6 windows,
     # rendered at 40 frames via the coordinate network).
@@ -132,7 +132,7 @@ def main() -> None:
     for r in results:
         pos = r["geometry"][0]
         mean_F, samples_F = model.mc_field(r["windnet"], pos, tvals, n_samples=100)
-        gif = f"phase3_{r['key']}_wind.gif"
+        gif = f"assets/phase3_{r['key']}_wind.gif"
         visualise.animate_field(
             pos, r["outline"], wind_field, mean_F, samples_F, tvals,
             out_path=gif,

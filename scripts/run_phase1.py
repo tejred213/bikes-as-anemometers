@@ -20,7 +20,7 @@ def main() -> None:
     ap.add_argument("--event", default="sepang")
     ap.add_argument("--session", default="race")
     ap.add_argument("--window-min", type=int, default=15)
-    ap.add_argument("--out", default="phase1_validation.png")
+    ap.add_argument("--out", default="assets/phase1_validation.png")
     args = ap.parse_args()
 
     circuit = get_circuit(args.event)

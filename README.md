@@ -35,10 +35,10 @@ defaults); the Sepang outline ships inside the package.
 
 | Script | What it shows | Output |
 |---|---|---|
-| `run_phase1.py` | Real Sepang 2023 race: pipeline + Bayesian inverse vs Open-Meteo | `phase1_validation.png` |
-| `run_phase2.py` | Synthetic PoC: two-branch PINN, physics ablation, MC-Dropout | `phase2_field.png` |
-| `run_phase2_hardening.py` | Recovery vs signal strength; interpolation at held-out sensors | `phase2_hardening.png` |
-| `run_phase3.py` | PoC on 7 real circuit geometries; continuous-time animations | `phase3_multitrack.png`, `phase3_sepang_field.png`, `phase3_<track>_wind.gif` ×7 |
+| `run_phase1.py` | Real Sepang 2023 race: pipeline + Bayesian inverse vs Open-Meteo | `assets/phase1_validation.png` |
+| `run_phase2.py` | Synthetic PoC: two-branch PINN, physics ablation, MC-Dropout | `assets/phase2_field.png` |
+| `run_phase2_hardening.py` | Recovery vs signal strength; interpolation at held-out sensors | `assets/phase2_hardening.png` |
+| `run_phase3.py` | PoC on 7 real circuit geometries; continuous-time animations | `assets/phase3_multitrack.png`, `assets/phase3_sepang_field.png`, `assets/phase3_<track>_wind.gif` ×7 |
 
 ## 2. Data reality (`pymotogp 0.1.0`)
 
@@ -90,7 +90,7 @@ grip/engine/rider-limited, not drag-limited: they are poor anemometers.
 The estimator therefore **abstains honestly**: `WindEstimate.bearing_reported`
 returns `None` whenever the estimate is < 2 σ from zero wind.
 
-![Phase 1 validation](phase1_validation.png)
+![Phase 1 validation](assets/phase1_validation.png)
 
 ## 4. Phase 2 — the synthetic proof of concept
 
@@ -125,7 +125,7 @@ the "PI" in PINN. MC-Dropout 95 % intervals cover 90 % of true components
 (slightly overconfident; p_drop = 0.3 was selected by a calibration sweep over
 {0.1, 0.2, 0.3} which improved both accuracy and coverage).
 
-![Phase 2 field](phase2_field.png)
+![Phase 2 field](assets/phase2_field.png)
 
 ## 5. Hardening — tying the PoC to the real-data null
 
@@ -152,7 +152,7 @@ With 3 seeds the error bars overlap: the direction is consistent across all
 metrics but this is suggestive, not decisive. Most interpolation is carried by
 network smoothness; the prior's clear win remains the full-data ablation above.
 
-![Hardening](phase2_hardening.png)
+![Hardening](assets/phase2_hardening.png)
 
 ## 6. Phase 3 — real circuit geometries, continuous-time rendering
 
@@ -185,18 +185,18 @@ score √(λ_min/λ_max) of the sensor-heading Gram matrix (1 = isotropic).
   windows renders **continuously in time**: each 40-frame animation below
   shows true vs recovered wind evolving over the race with live 95 % ellipses.
 
-![Multi-track](phase3_multitrack.png)
+![Multi-track](assets/phase3_multitrack.png)
 
-![Sepang field](phase3_sepang_field.png)
+![Sepang field](assets/phase3_sepang_field.png)
 
 ### Animated wind fields — all 7 circuits
 
 | | |
 |---|---|
-| **Sepang** (5.8°)<br>![Sepang animation](phase3_sepang_wind.gif) | **Red Bull Ring** (5.8°)<br>![Red Bull Ring animation](phase3_redbullring_wind.gif) |
-| **Silverstone** (6.1°)<br>![Silverstone animation](phase3_silverstone_wind.gif) | **Circuit of the Americas** (6.1°)<br>![COTA animation](phase3_cota_wind.gif) |
-| **Catalunya** (7.2°)<br>![Catalunya animation](phase3_catalunya_wind.gif) | **Portimão** (7.9°)<br>![Portimão animation](phase3_portimao_wind.gif) |
-| **Losail** (10.0°)<br>![Losail animation](phase3_losail_wind.gif) | |
+| **Sepang** (5.8°)<br>![Sepang animation](assets/phase3_sepang_wind.gif) | **Red Bull Ring** (5.8°)<br>![Red Bull Ring animation](assets/phase3_redbullring_wind.gif) |
+| **Silverstone** (6.1°)<br>![Silverstone animation](assets/phase3_silverstone_wind.gif) | **Circuit of the Americas** (6.1°)<br>![COTA animation](assets/phase3_cota_wind.gif) |
+| **Catalunya** (7.2°)<br>![Catalunya animation](assets/phase3_catalunya_wind.gif) | **Portimão** (7.9°)<br>![Portimão animation](assets/phase3_portimao_wind.gif) |
+| **Losail** (10.0°)<br>![Losail animation](assets/phase3_losail_wind.gif) | |
 
 ## 7. Package layout
 
