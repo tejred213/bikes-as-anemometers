@@ -1,0 +1,12 @@
+# environments & caches
+.venv/
+.cache/
+.motogp_cache/
+__pycache__/
+*.egg-info/
+
+# local-only tool settings
+.claude/settings.local.json
+
+# macOS
+.DS_Store

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wind-reconstruction"
+version = "0.1.0"
+description = "Wind-field reconstruction for MotoGP from sector-time residuals (PINN project)"
+requires-python = ">=3.10"
+dependencies = [
+    "pymotogp>=0.1.0",
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "matplotlib",
+    "scipy",
+    "torch",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
