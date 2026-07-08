@@ -170,3 +170,83 @@ def animate_field(pos: np.ndarray, outline: np.ndarray, true_fn,
     anim = animation.FuncAnimation(fig, draw, frames=F, blit=False)
     anim.save(out_path, writer=animation.PillowWriter(fps=fps))
     plt.close(fig)
+
+
+def animate_multitrack(entries, true_fn, tvals: np.ndarray, out_path: str,
+                       race_minutes: float = 40.0, fps: int = 8) -> None:
+    """One GIF animating every circuit in a shared-timeline grid.
+
+    ``entries`` is a list of dicts with keys ``name, err, outline, pos,
+    mean_F, samples_F`` (the latter two from :func:`model.mc_field` at frame
+    times ``tvals``). Layout mirrors the static multi-track figure: a 2x4 grid
+    with the spare cell used for the legend and the running race clock.
+    """
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.animation as animation
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Ellipse
+
+    n = len(entries)
+    ncols = 4
+    nrows = int(np.ceil((n + 1) / ncols))
+    fig, axes = plt.subplots(nrows, ncols, figsize=(4 * ncols, 4 * nrows))
+    axes = axes.ravel()
+    AS = 0.06
+    qkw = dict(angles="xy", scale_units="xy", scale=1 / AS, width=0.006)
+
+    panels = []
+    for ax, e in zip(axes, entries):
+        ax.plot(*e["outline"].T, "-", color="0.85", lw=1.2, zorder=0)
+        Wt0 = true_fn(e["pos"], float(tvals[0]))
+        q_true = ax.quiver(e["pos"][:, 0], e["pos"][:, 1], Wt0[:, 0], Wt0[:, 1],
+                           color="tab:green", **qkw)
+        q_rec = ax.quiver(e["pos"][:, 0], e["pos"][:, 1],
+                          e["mean_F"][:, 0, 0], e["mean_F"][:, 0, 1],
+                          color="tab:blue", **qkw)
+        ax.set_xlim(-1.45, 1.45); ax.set_ylim(-1.45, 1.45)
+        ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
+        ax.set_title(f"{e['name']} ({e['err']:.1f}°)", fontsize=9)
+        panels.append({"q_true": q_true, "q_rec": q_rec, "e": e, "ax": ax,
+                       "ellipses": []})
+
+    info_ax = axes[n]
+    info_ax.axis("off")
+    info_ax.legend(handles=[Line2D([0], [0], color="tab:green", lw=3, label="true wind"),
+                            Line2D([0], [0], color="tab:blue", lw=3, label="PINN recovered")],
+                   loc="upper center", bbox_to_anchor=(0.5, 0.8), fontsize=11,
+                   frameon=False)
+    clock = info_ax.text(0.5, 0.35, "", ha="center", fontsize=13,
+                         transform=info_ax.transAxes)
+    for ax in axes[n + 1:]:
+        ax.axis("off")
+    fig.suptitle("Synthetic wind field over 7 real MotoGP circuits — true vs "
+                 "PINN-recovered\n(simulation with known injected wind; trained "
+                 "on 6 windows, rendered continuously)", fontsize=12)
+
+    def draw(frame: int):
+        t = float(tvals[frame])
+        for p in panels:
+            e = p["e"]
+            Wt = true_fn(e["pos"], t)
+            p["q_true"].set_UVC(Wt[:, 0], Wt[:, 1])
+            p["q_rec"].set_UVC(e["mean_F"][:, frame, 0], e["mean_F"][:, frame, 1])
+            for el in p["ellipses"]:
+                el.remove()
+            p["ellipses"].clear()
+            for m in range(e["pos"].shape[0]):
+                c = np.cov(e["samples_F"][:, m, frame, :].T)
+                vals, vecs = np.linalg.eigh(c)
+                ang = np.degrees(np.arctan2(vecs[1, -1], vecs[0, -1]))
+                w95, h95 = 2 * 1.96 * np.sqrt(np.maximum(vals, 0)) * AS
+                el = Ellipse(e["pos"][m] + e["mean_F"][m, frame] * AS, w95, h95,
+                             angle=ang, fc="tab:blue", alpha=0.15, ec="none")
+                p["ax"].add_patch(el)
+                p["ellipses"].append(el)
+        clock.set_text(f"race time ≈ {t * race_minutes:4.1f} min")
+        return []
+
+    anim = animation.FuncAnimation(fig, draw, frames=len(tvals), blit=False)
+    anim.save(out_path, writer=animation.PillowWriter(fps=fps))
+    plt.close(fig)

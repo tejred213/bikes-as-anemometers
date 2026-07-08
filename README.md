@@ -38,7 +38,7 @@ defaults); the Sepang outline ships inside the package.
 | `run_phase1.py` | Real Sepang 2023 race: pipeline + Bayesian inverse vs Open-Meteo | `assets/phase1_validation.png` |
 | `run_phase2.py` | Synthetic PoC: two-branch PINN, physics ablation, MC-Dropout | `assets/phase2_field.png` |
 | `run_phase2_hardening.py` | Recovery vs signal strength; interpolation at held-out sensors | `assets/phase2_hardening.png` |
-| `run_phase3.py` | PoC on 7 real circuit geometries; continuous-time animations | `assets/phase3_multitrack.png`, `assets/phase3_sepang_field.png`, `assets/phase3_<track>_wind.gif` ×7 |
+| `run_phase3.py` | PoC on 7 real circuit geometries; continuous-time animations | `assets/phase3_multitrack.png`, `assets/phase3_sepang_field.png`, `assets/phase3_<track>_wind.gif` ×7, `assets/phase3_all_tracks_wind.gif` |
 
 ## 2. Data reality (`pymotogp 0.1.0`)
 
@@ -190,6 +190,12 @@ score √(λ_min/λ_max) of the sensor-heading Gram matrix (1 = isotropic).
 ![Sepang field](assets/phase3_sepang_field.png)
 
 ### Animated wind fields — all 7 circuits
+
+**Combined view** (one shared race clock):
+
+![All circuits animated](assets/phase3_all_tracks_wind.gif)
+
+Individually:
 
 | | |
 |---|---|

@@ -129,9 +129,12 @@ def main() -> None:
     # Continuous-time animations for EVERY track (trained on 6 windows,
     # rendered at 40 frames via the coordinate network).
     tvals = np.linspace(0, 1, 40)
+    anim_data = []
     for r in results:
         pos = r["geometry"][0]
         mean_F, samples_F = model.mc_field(r["windnet"], pos, tvals, n_samples=100)
+        anim_data.append({"name": r["name"], "err": r["err"], "outline": r["outline"],
+                          "pos": pos, "mean_F": mean_F, "samples_F": samples_F})
         gif = f"assets/phase3_{r['key']}_wind.gif"
         visualise.animate_field(
             pos, r["outline"], wind_field, mean_F, samples_F, tvals,
@@ -140,6 +143,12 @@ def main() -> None:
             race_minutes=40.0,
         )
         print(f"[anim] wrote {gif}")
+
+    # All 7 circuits in one shared-timeline GIF.
+    visualise.animate_multitrack(anim_data, wind_field, tvals,
+                                 out_path="assets/phase3_all_tracks_wind.gif",
+                                 race_minutes=40.0)
+    print("[anim] wrote assets/phase3_all_tracks_wind.gif")
     print("NOTE: synthetic PoC on real circuit geometry — not real MotoGP wind.")
 
 
